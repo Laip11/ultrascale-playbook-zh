@@ -13,8 +13,14 @@ UltraScale Playbook 是一本关于规模化和增长的综合指南。本中文
 - 针对中文读者的相关示例
 - 技术术语解释
 
+## 项目来源
+
+本仓库基于 [pprp/ultrascale-playbook-zh](https://github.com/pprp/ultrascale-playbook-zh) 维护，在保留原翻译与注解的基础上，新增了交互式 HTML 阅读批注器。
+
 ## 仓库结构
 
+- `docs/`：各 Part 的 Markdown 文稿
+- `viewer/`：交互式阅读批注器（Vite + React，支持高亮、总结、Markdown 批注）
 - `The UltraScale Playbook-Part1.md`：第一部分的主要内容及中文翻译
 - `The UltraScale Playbook-Part2.md`：第二部分 GPU 集群训练相关内容及中文翻译
 - `The UltraScale Playbook-Part3.md`：第三部分内容及中文翻译
@@ -82,6 +88,18 @@ UltraScale Playbook 是一本关于规模化和增长的综合指南。本中文
 2. 针对文化或商业差异提供额外的背景说明
 3. 为复杂概念提供解释说明
 4. 在确保可读性的同时保持技术准确性
+
+## 交互式阅读批注器
+
+在浏览器中阅读文档，并支持高亮、总结与 Markdown 批注：
+
+```bash
+cd viewer
+npm install
+npm run dev
+```
+
+详细说明见 [viewer/README.md](./viewer/README.md)。
 
 ## 参与贡献
 
