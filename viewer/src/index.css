@@ -282,10 +282,14 @@ button {
   background: #f8fafc;
 }
 
-.ann-mark {
+.markdown-body mark.ann-mark {
   border-radius: 3px;
-  padding: 0.05rem 0.1rem;
+  padding: 0.05rem 0.15rem;
   cursor: pointer;
+  background-color: #fef08a;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   transition: box-shadow 0.2s ease;
 }
 
@@ -495,51 +499,69 @@ button {
   border-radius: 0 8px 8px 0;
 }
 
-.annotation-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--muted);
+.annotation-content {
+  margin-top: 0.15rem;
 }
 
-.annotation-content-preview {
-  font-size: 0.88rem;
+/* 批注内容：同一框内切换编辑 / 展示 */
+.md-field {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.annotation-card.active .md-field {
+  border-color: #c7d2fe;
+  background: #fff;
+}
+
+.md-field.is-editing {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+}
+
+.md-field-input {
+  width: 100%;
+  resize: vertical;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  min-height: 4.5rem;
+}
+
+.md-field-input:focus {
+  outline: none;
+}
+
+.md-field-view {
+  padding: 0.55rem 0.65rem;
   color: #334155;
+  min-height: 2.5rem;
+  cursor: text;
 }
 
-.annotation-content-preview p {
+.md-field-view p {
   margin: 0.35rem 0;
 }
 
-/* Markdown editor */
-.md-editor {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.md-field-view p:first-child {
+  margin-top: 0;
 }
 
-.md-editor-input {
-  width: 100%;
-  resize: vertical;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.65rem;
-  font: inherit;
-  font-size: 0.86rem;
-  line-height: 1.5;
+.md-field-view p:last-child {
+  margin-bottom: 0;
 }
 
-.md-editor-input:focus {
-  outline: none;
-  border-color: #818cf8;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
-}
-
-.md-editor-preview {
-  padding: 0.55rem 0.65rem;
-  border-radius: 8px;
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  font-size: 0.86rem;
+.md-field-placeholder {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
 }
 
 @media (max-width: 1100px) {

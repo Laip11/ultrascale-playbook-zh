@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Annotation, AnnotationType } from '../types/annotation'
 import {
   applyHighlights,
@@ -51,25 +51,25 @@ export function MarkdownViewer({
 
   activeIdRef.current = activeId
 
-  useEffect(() => {
+  const applyHighlightMarks = useCallback(() => {
     const container = containerRef.current
     if (!container) return
 
-    let cancelled = false
-    const frame = requestAnimationFrame(() => {
-      if (cancelled || !containerRef.current) return
+    const result = applyHighlights(container, annotations)
+    setUnmatchedCount(result.unmatched.length)
+    const ordered = getAnnotationOrder(container, annotations)
+    onOrderedChange?.(ordered)
+  }, [annotations, onOrderedChange])
 
-      const result = applyHighlights(containerRef.current, annotations)
-      setUnmatchedCount(result.unmatched.length)
-      const ordered = getAnnotationOrder(containerRef.current, annotations)
-      onOrderedChange?.(ordered)
-    })
+  useLayoutEffect(() => {
+    applyHighlightMarks()
+  }, [content, highlightSignature, applyHighlightMarks])
 
-    return () => {
-      cancelled = true
-      cancelAnimationFrame(frame)
-    }
-  }, [content, highlightSignature, annotations, onOrderedChange])
+  useEffect(() => {
+    if (annotations.length === 0) return
+    const timer = window.setTimeout(applyHighlightMarks, 120)
+    return () => window.clearTimeout(timer)
+  }, [content, highlightSignature, annotations.length, applyHighlightMarks])
 
   useEffect(() => {
     if (!activeId || !containerRef.current) return

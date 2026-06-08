@@ -1,7 +1,3 @@
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import remarkMath from 'remark-math'
-import rehypeKatex from 'rehype-katex'
 import type { Annotation } from '../types/annotation'
 import { ANNOTATION_TYPE_LABELS } from '../types/annotation'
 import { MarkdownEditor } from './MarkdownEditor'
@@ -15,6 +11,12 @@ interface AnnotationPanelProps {
   onRemove: (id: string) => void
   onExport: () => void
   onImport: (file: File, mode: 'merge' | 'replace') => void
+}
+
+function contentPlaceholder(type: Annotation['type']): string {
+  if (type === 'summary') return '写下这段内容的总结…'
+  if (type === 'highlight') return '可选：为高亮添加说明…'
+  return '写下你的批注…'
 }
 
 export function AnnotationPanel({
@@ -66,64 +68,47 @@ export function AnnotationPanel({
         </div>
       ) : (
         <ul className="annotation-list">
-          {annotations.map((item) => (
-            <li
-              key={item.id}
-              className={`annotation-card ${activeId === item.id ? 'active' : ''}`}
-              onClick={() => onSelect(item.id)}
-            >
-              <div className="annotation-card-meta">
-                <span className={`annotation-type type-${item.type}`}>
-                  {ANNOTATION_TYPE_LABELS[item.type]}
-                </span>
-                <button
-                  type="button"
-                  className="annotation-delete"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onRemove(item.id)
-                  }}
-                >
-                  删除
-                </button>
-              </div>
-
-              <blockquote className="annotation-quote">{item.quote}</blockquote>
-
-              {(item.type === 'note' ||
-                item.type === 'summary' ||
-                item.type === 'highlight' ||
-                item.content) && (
-                <div onClick={(e) => e.stopPropagation()}>
-                  {activeId === item.id ? (
-                    <MarkdownEditor
-                      value={item.content}
-                      onChange={(value) => onUpdate(item.id, value)}
-                      rows={item.type === 'summary' ? 6 : 4}
-                      placeholder={
-                        item.type === 'summary'
-                          ? '写下这段内容的总结…'
-                          : item.type === 'highlight'
-                            ? '可选：为高亮添加说明…'
-                            : '写下你的批注…'
-                      }
-                    />
-                  ) : item.content ? (
-                    <div className="annotation-content-preview">
-                      <ReactMarkdown
-                        remarkPlugins={[remarkGfm, remarkMath]}
-                        rehypePlugins={[rehypeKatex]}
-                      >
-                        {item.content}
-                      </ReactMarkdown>
-                    </div>
-                  ) : (
-                    <p className="annotation-hint">点击编辑内容</p>
-                  )}
+          {annotations.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <li
+                key={item.id}
+                className={`annotation-card ${isActive ? 'active' : ''}`}
+                onClick={() => onSelect(item.id)}
+              >
+                <div className="annotation-card-meta">
+                  <span className={`annotation-type type-${item.type}`}>
+                    {ANNOTATION_TYPE_LABELS[item.type]}
+                  </span>
+                  <button
+                    type="button"
+                    className="annotation-delete"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onRemove(item.id)
+                    }}
+                  >
+                    删除
+                  </button>
                 </div>
-              )}
-            </li>
-          ))}
+
+                <blockquote className="annotation-quote">{item.quote}</blockquote>
+
+                <div
+                  className="annotation-content"
+                  onClick={(e) => isActive && e.stopPropagation()}
+                >
+                  <MarkdownEditor
+                    value={item.content}
+                    onChange={(value) => onUpdate(item.id, value)}
+                    active={isActive}
+                    rows={item.type === 'summary' ? 6 : 4}
+                    placeholder={contentPlaceholder(item.type)}
+                  />
+                </div>
+              </li>
+            )
+          })}
         </ul>
       )}
     </aside>
